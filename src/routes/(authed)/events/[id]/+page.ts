@@ -3,21 +3,16 @@ import type { FtEvent } from '#lib/schemas/42.js';
 
 export interface EventUserItem {
 	id: number;
-	event_id: number;
-	user_id: number;
-	user?: {
-		id: number;
-		login: string;
-		displayname?: string;
-		usual_full_name?: string;
-		image?: {
-			link?: string;
-			versions?: { small?: string; medium?: string; large?: string };
-		};
-		'staff?'?: boolean;
-		pool_month?: string;
-		pool_year?: string;
+	login: string;
+	displayname?: string;
+	usual_full_name?: string;
+	image?: {
+		link?: string;
+		versions?: { small?: string; medium?: string; large?: string };
 	};
+	'staff?'?: boolean;
+	pool_month?: string;
+	pool_year?: string;
 }
 
 export interface EventFeedbackItem {
@@ -36,10 +31,7 @@ export interface EventFeedbackItem {
 	}>;
 }
 
-async function fetchArray<T>(
-	fetchFn: typeof fetch,
-	url: string
-): Promise<T[]> {
+async function fetchArray<T>(fetchFn: typeof fetch, url: string): Promise<T[]> {
 	try {
 		const res = await fetchFn(url);
 		if (!res.ok) return [];

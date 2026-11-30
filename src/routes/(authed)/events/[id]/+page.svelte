@@ -188,7 +188,9 @@
 		{:then subscribers}
 			<div class="space-y-3">
 				<div class="flex items-center justify-between">
-					<h2 class="flex items-center gap-2 text-base font-semibold tracking-tight text-foreground">
+					<h2
+						class="flex items-center gap-2 text-base font-semibold tracking-tight text-foreground"
+					>
 						<UsersIcon class="h-4 w-4 text-muted-foreground" />
 						<span>Participants ({subscribers.length})</span>
 					</h2>
@@ -206,7 +208,7 @@
 				{:else}
 					<div class="divide-y rounded-md border text-base">
 						{#each subscribers as item}
-							{@const u = item.user}
+							{@const u = item}
 							{@const rawAvatar = u?.image?.link ?? u?.image?.versions?.small}
 							{@const avatarUrl = rawAvatar ? getCdnProxyUrl(rawAvatar) : null}
 							<div
